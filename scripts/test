@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+poetry run pytest \
+  --cov \
+  --cov-report term-missing \
+  --cov-report xml:coverage.xml \
+  --junit-xml junit.xml

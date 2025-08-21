@@ -1,0 +1,83 @@
+[build-system]
+build-backend = "poetry.core.masonry.api"
+requires = ["poetry-core>=1.0.0"]
+
+[tool.black]
+line-length = 88
+target-version = ["py38"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "def __repr__",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "if self.debug",
+  "pragma: no cover",
+  "raise AssertionError",
+  "raise NotImplementedError"
+]
+show_missing = true
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.flake8]
+ignore = "E203, E266, E501, E503"
+max-complexity = 18
+max-line-length = 88
+select = "B, C, E, F, W, T4"
+
+[tool.isort]
+force_grid_wrap = 0
+include_trailing_comma = true
+line_length = 88
+multi_line_output = 3
+profile = 'black'
+use_parentheses = true
+
+[tool.poetry]
+authors = ["Tin Htun Aung <tinhtun.aung@frontiir.net>"]
+description = ""
+name = "cpe-factory"
+version = "1.2.0"
+
+[tool.poetry.dependencies]
+fastapi = "^0.88.0"
+httpx = "^0.23.1"
+jsonpatch = "^1.32"
+motor = "^3.0.0"
+netaddr = "^0.8.0"
+pytest-mock = "^3.10.0"
+python = ">=3.8.0,<4.0"
+python-dotenv = "^0.21.0"
+rfc3339 = "^6.2"
+starlette-context = "^0.3.4"
+structlog = "^22.2.0"
+uvicorn = "^0.18.3"
+isort = "^5.12.0"
+pre-commit = "^2.2.0"
+faker = "^18.9.0"
+python-keycloak = "^3.0.0"
+cryptography = "^41.0.1"
+pyjwt = "^2.7.0"
+beanie = "^1.20.0"
+python-socketio = "^5.8.0"
+pymongo = "4.5.0"
+
+[tool.poetry.dev-dependencies]
+black = "^22.8.0"
+flake8 = "^5.0.4"
+isort = "^5.10.1"
+pre-commit = "^2.20.0"
+pyproject-flake8 = "^5.0.4.post1"
+pytest-asyncio = "^0.20.3"
+pytest-cov = "^4.0.0"
+trustme = "^0.9.0"
+
+[build-system.poetry]
+include = ["cpe-factory"]
+
+[tool.pytest.ini_options]
+addopts = []
+minversion = "6.0"
+testpaths = ["tests"]

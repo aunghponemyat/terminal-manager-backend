@@ -1,0 +1,1054 @@
+components:
+  schemas:
+    Device_Config:
+      example:
+        client: ''
+        firmware: ''
+        model_name: FCGO
+        short_code: fcgo
+        ssh_configs:
+          mgmt_ip: 192.168.1.2
+          password: '7890'
+          provision_ip: 192.168.100.1
+          user: root
+        vendor: Frontiir
+      properties:
+        _id:
+          title: Device config ID
+          type: string
+        client:
+          title: CPE's client script
+          type: string
+        created_on:
+          format: date-time
+          title: created timestamp
+          type: string
+        extra:
+          allOf:
+          - $ref: '#/components/schemas/Extra'
+          title: Extra field
+        firmware:
+          title: CPE's firmware
+          type: string
+        model_name:
+          title: Model's name
+          type: string
+        short_code:
+          title: CPE Model's short code
+          type: string
+        ssh_configs:
+          allOf:
+          - $ref: '#/components/schemas/SSH_Configs'
+          title: CPE's ssh config
+        updated_on:
+          format: date-time
+          title: updated timestamp
+          type: string
+        vendor:
+          title: CPE's vendor
+          type: string
+      required:
+      - model_name
+      - vendor
+      - short_code
+      - firmware
+      - client
+      - ssh_configs
+      title: Device_Config
+      type: object
+    Device_ConfigList:
+      properties:
+        device_config:
+          items:
+            $ref: '#/components/schemas/Device_Config'
+          title: Device Config
+          type: array
+      required:
+      - device_config
+      title: Device_ConfigList
+      type: object
+    ErrorMessage:
+      properties:
+        detail:
+          description: Error information
+          title: Detail
+          type: string
+      required:
+      - detail
+      title: ErrorMessage
+      type: object
+    Extra:
+      description: An enumeration.
+      enum:
+      - allow
+      - ignore
+      - forbid
+      title: Extra
+      type: string
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          title: Detail
+          type: array
+      title: HTTPValidationError
+      type: object
+    Operations:
+      example:
+        op: add
+        path: /dummy
+        value: one
+      properties:
+        op:
+          title: Operation type
+          type: string
+        path:
+          title: Field name
+          type: string
+        value:
+          anyOf:
+          - type: object
+          - type: string
+          title: Value of the field
+      required:
+      - op
+      - path
+      title: Operations
+      type: object
+    PrinterList:
+      properties:
+        printers:
+          items:
+            $ref: '#/components/schemas/Printers'
+          title: Printers
+          type: array
+      required:
+      - printers
+      title: PrinterList
+      type: object
+    Printers:
+      example:
+        created_timestamp: ''
+        ip_address: 172.24.61.231
+        location: MEPY
+        mac: 00:f0:ca:ef:20:2e
+        model: sc
+        name: MR1XPS1231
+        number: Printer server 1
+        pid: 00f0caef202e
+        port: '8080'
+        status: online
+        updated_timestamp: ''
+      properties:
+        _id:
+          title: Printer ID
+          type: string
+        created_on:
+          title: Created timestamp
+          type: string
+        extra:
+          allOf:
+          - $ref: '#/components/schemas/Extra'
+          title: Extra field
+        ip_address:
+          format: ipv4
+          title: IP address
+          type: string
+        location:
+          title: Print server location
+          type: string
+        mac:
+          title: Mac address
+          type: string
+        model:
+          title: Printer model
+          type: string
+        name:
+          title: Printer name
+          type: string
+        number:
+          title: Priner number
+          type: string
+        pid:
+          title: Printer id
+          type: string
+        port:
+          title: Port address
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status'
+          title: Printer status
+        updated_on:
+          title: Updated timestamp
+          type: string
+      required:
+      - name
+      - number
+      - mac
+      - ip_address
+      - port
+      - model
+      - location
+      - status
+      title: Printers
+      type: object
+    ProvisionStatus:
+      description: An enumeration.
+      enum:
+      - success
+      - failure
+      - in progress
+      - unknown
+      title: ProvisionStatus
+    ProvisionTask:
+      example:
+        device_config: 639c756f900d589b623db4e0
+        id: 63a17d6fc6fc0639b7079ea2
+        terminal: 6389ceb286532f2ca662f2e9
+      properties:
+        _id:
+          title: Provision Task ID
+          type: string
+        created_on:
+          format: date-time
+          title: Created timestamp
+          type: string
+        device_config:
+          title: Device Config ID
+          type: string
+        extra:
+          allOf:
+          - $ref: '#/components/schemas/Extra'
+          title: Extra field
+        terminal:
+          title: Terminal ID
+          type: string
+        updated_on:
+          format: date-time
+          title: Updated timestamp
+          type: string
+      required:
+      - terminal
+      - device_config
+      title: ProvisionTask
+      type: object
+    SSH_Configs:
+      properties:
+        mgmt_ip:
+          format: ipv4
+          title: Management IP
+          type: string
+        password:
+          title: ssh config password
+          type: string
+        provision_ip:
+          format: ipv4
+          title: Porvisioninng management IP
+          type: string
+        user:
+          title: ssh_config user
+          type: string
+      required:
+      - user
+      - password
+      - mgmt_ip
+      - provision_ip
+      title: SSH_Configs
+      type: object
+    Status:
+      description: An enumeration.
+      enum:
+      - online
+      - offline
+      - busy
+      title: Status
+    Tasklist:
+      properties:
+        provision_tasks:
+          items:
+            $ref: '#/components/schemas/ProvisionTask'
+          title: Provision Tasks
+          type: array
+      required:
+      - provision_tasks
+      title: Tasklist
+      type: object
+    Terminal:
+      example:
+        api_key: 8abc7Gkp
+        location: HRPN
+        mac: 43:09:b0:81:39:16
+        mgmt_ip: 172.16.255.20
+        name: terminal1
+        number: terminal 1
+        product_model: mini pc-type1
+        rack: rack1
+        status: online
+        task_status: success
+        tid: 4309b0813916
+      properties:
+        _id:
+          title: Terminal ID
+          type: string
+        api_key:
+          title: Api Key
+          type: string
+        created_on:
+          title: Created timestamp
+          type: string
+        extra:
+          allOf:
+          - $ref: '#/components/schemas/Extra'
+          title: Extra field
+        location:
+          title: Region
+          type: string
+        mac:
+          title: MAC address
+          type: string
+        mgmt_ip:
+          format: ipv4
+          title: Management IP
+          type: string
+        name:
+          title: Terminal name
+          type: string
+        number:
+          title: Terminal Number
+          type: string
+        product_model:
+          title: Product Model
+          type: string
+        rack:
+          title: Rack
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status'
+          title: Status
+        task_status:
+          allOf:
+          - $ref: '#/components/schemas/ProvisionStatus'
+          title: Provision Status
+        tid:
+          title: Terminal id
+          type: string
+        updated_on:
+          title: Updated timestamp
+          type: string
+      required:
+      - name
+      - number
+      - mac
+      - mgmt_ip
+      - product_model
+      - rack
+      - location
+      title: Terminal
+      type: object
+    TerminalsList:
+      properties:
+        terminals:
+          items:
+            $ref: '#/components/schemas/Terminal'
+          title: Terminals
+          type: array
+      required:
+      - terminals
+      title: TerminalsList
+      type: object
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          title: Location
+          type: array
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+      type: object
+info:
+  title: CPE Factory API
+  version: 1.2.0
+openapi: 3.0.2
+paths:
+  /assets:
+    get:
+      operationId: files_assets_get
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful Response
+      summary: Files
+      tags:
+      - assets
+  /device_configs/:
+    get:
+      operationId: get_device_config_list_device_configs__get
+      parameters:
+      - in: query
+        name: id
+        required: false
+        schema:
+          title: Id
+          type: string
+      - in: query
+        name: skip
+        required: false
+        schema:
+          default: 0
+          title: Skip
+          type: integer
+      - in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          title: Limit
+          type: integer
+      - in: query
+        name: model_name
+        required: false
+        schema:
+          title: Model Name
+          type: string
+      - in: query
+        name: vendor
+        required: false
+        schema:
+          title: Vendor
+          type: string
+      - in: query
+        name: short_code
+        required: false
+        schema:
+          title: Short Code
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device_ConfigList'
+          description: Successful Response
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Device Config List
+      tags:
+      - configs
+    post:
+      operationId: post_device_configs__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device_Config'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device_Config'
+          description: Create a new cpe's device config
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Add new devie config
+      tags:
+      - configs
+  /device_configs/{id}:
+    delete:
+      operationId: remove_device_config_device_configs__id__delete
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Delete cpe's device config
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Remove Device Config
+      tags:
+      - configs
+    get:
+      operationId: get_device_config_by_id_device_configs__id__get
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device_Config'
+          description: Successful Response
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Device Config By Id
+      tags:
+      - configs
+    patch:
+      operationId: update_device_config_models_device_configs__id__patch
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: '#/components/schemas/Operations'
+              title: Payload
+              type: array
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successfully Update cpe's device config
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Update Device Config Models
+      tags:
+      - configs
+  /healthcheck:
+    get:
+      operationId: healthcheck_healthcheck_get
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful Response
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+          description: Not Found
+          title: Not Found
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+          description: Service Unavailable
+          title: Service Temporarily Unavailable
+      summary: Healthcheck
+      tags:
+      - internal
+  /printers/:
+    get:
+      operationId: get_printer_list_printers__get
+      parameters:
+      - in: query
+        name: skip
+        required: false
+        schema:
+          default: 0
+          title: Skip
+          type: integer
+      - in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          title: Limit
+          type: integer
+      - in: query
+        name: name
+        required: false
+        schema:
+          title: Name
+          type: string
+      - in: query
+        name: pid
+        required: false
+        schema:
+          title: Pid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrinterList'
+          description: Get a list of Printers
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Printer List
+      tags:
+      - Printers
+    post:
+      operationId: post_printers__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Printers'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Printers'
+          description: Create a new printer
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Post
+      tags:
+      - Printers
+  /printers/{pid}:
+    delete:
+      operationId: delete_printer_printers__pid__delete
+      parameters:
+      - in: path
+        name: pid
+        required: true
+        schema:
+          title: Pid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Remove a printer by ID
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Delete Printer
+      tags:
+      - Printers
+    get:
+      operationId: get_printer_printers__pid__get
+      parameters:
+      - in: path
+        name: pid
+        required: true
+        schema:
+          title: Pid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Printers'
+          description: Get a printer information by ID
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Printer
+      tags:
+      - Printers
+    patch:
+      operationId: update_printer_printers__pid__patch
+      parameters:
+      - in: path
+        name: pid
+        required: true
+        schema:
+          title: Pid
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: '#/components/schemas/Operations'
+              title: Payload
+              type: array
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Update a printer
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Update Printer
+      tags:
+      - Printers
+  /provision_tasks:
+    get:
+      operationId: get_task_list_provision_tasks_get
+      parameters:
+      - in: query
+        name: skip
+        required: false
+        schema:
+          default: 0
+          title: Skip
+          type: integer
+      - in: query
+        name: limit
+        required: false
+        schema:
+          default: 10
+          title: Limit
+          type: integer
+      - in: query
+        name: id
+        required: false
+        schema:
+          title: Id
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tasklist'
+          description: Get all provision tasks
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Task List
+      tags:
+      - Provision Tasks API
+    post:
+      operationId: create_task_provision_tasks_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProvisionTask'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Create a new provisioning task
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Create Task
+      tags:
+      - Provision Tasks API
+  /provision_tasks/{id}:
+    delete:
+      operationId: remove_task_provision_tasks__id__delete
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Delete provision task by ID
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Remove Task
+      tags:
+      - Provision Tasks API
+    get:
+      operationId: get_task_provision_tasks__id__get
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisionTask'
+          description: Get a provison task by ID
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Task
+      tags:
+      - Provision Tasks API
+    patch:
+      operationId: update_provision_tasks__id__patch
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          title: Id
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: '#/components/schemas/Operations'
+              title: Payload
+              type: array
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Update provision task by ID
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Update
+      tags:
+      - Provision Tasks API
+  /terminals/:
+    get:
+      operationId: get_terminal_list_terminals__get
+      parameters:
+      - in: query
+        name: name
+        required: false
+        schema:
+          title: Name
+          type: string
+      - in: query
+        name: tid
+        required: false
+        schema:
+          title: Tid
+          type: string
+      - in: query
+        name: skip
+        required: false
+        schema:
+          default: 0
+          title: Skip
+          type: integer
+      - in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          title: Limit
+          type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TerminalsList'
+          description: Successful Response
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Terminal List
+      tags:
+      - Terminals
+    post:
+      operationId: create_terminal_terminals__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Terminal'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Terminal'
+          description: Create a new terminal
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Create Terminal
+      tags:
+      - Terminals
+  /terminals/search/results:
+    get:
+      operationId: get_search_terminals_search_results_get
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Get terminal names & tids for search
+      summary: Get Search
+      tags:
+      - Terminals
+  /terminals/{tid}:
+    delete:
+      operationId: remove_terminal_terminals__tid__delete
+      parameters:
+      - in: path
+        name: tid
+        required: true
+        schema:
+          title: Tid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Delete a terminal
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Remove Terminal
+      tags:
+      - Terminals
+    get:
+      operationId: get_terminal_terminals__tid__get
+      parameters:
+      - in: path
+        name: tid
+        required: true
+        schema:
+          title: Tid
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Terminal'
+          description: Get a single terminal by mac
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Get Terminal
+      tags:
+      - Terminals
+    patch:
+      operationId: update_terminal_terminals__tid__patch
+      parameters:
+      - in: path
+        name: tid
+        required: true
+        schema:
+          title: Tid
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: '#/components/schemas/Operations'
+              title: Payload
+              type: array
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Update a Terminal using Jsonpatch operations
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+          description: Validation Error
+      summary: Update Terminal
+      tags:
+      - Terminals

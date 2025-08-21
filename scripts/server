@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+#
+# The script will run ASGI compliant HTTP server and serve the API endpoints.
+# The server will look for certs in <project-root>/.certs directory.
+# For local development, you may use `trustme` and run `python -m trustme -d .certs/`
+# to generate local CA and self-signed certs.
+#
+# HTTP/2
+#
+# Why do you need certs for local development ?
+# Because transport layer encryption (HTTPS) is mandatory for HTTP/2 connection.
+#
+# Which ASGI server can I use for HTTP/2 ?
+# Install hypercorn instead of uvicorn and run the following start command -
+# `hypercorn --keyfile=.certs/server.key --certfile=.certs/server.pem --bind=127.0.0.1:9000 charger_telemetry.api:app`
+#
+# How to verify the connection is HTTP/2 ?
+# `curl -v --cacert .certs/client.pem --http2 https://127.0.0.1:8443/healthcheck`
+#
+
+uvicorn cpe_factory.main:app --reload --port 8001 --host 0.0.0.0

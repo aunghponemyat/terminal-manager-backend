@@ -1,0 +1,62 @@
+image: docker-repo.frontiir.net/sa-dev/python:3.8-slim-poetry
+
+stages:
+  - build
+  - test
+  - publish
+
+build:
+  stage: build
+  before_script:
+    - poetry config virtualenvs.create false
+    - poetry install
+  script:
+    - . ./scripts/build
+  artifacts:
+    paths:
+      - dist/
+  only:
+    refs:
+      - tags
+      - develop
+
+test:
+  stage: test
+  before_script:
+    - poetry config virtualenvs.create false
+    - poetry install
+  variables:
+    DB_HOST: $DB_HOST
+    DB_NAME: $DB_NAME
+    DB_USERNAME: $DB_USERNAME
+    DB_PASSWORD: $DB_PASSWORD
+    DB_PORT: $DB_PORT
+  script:
+    - . ./scripts/test
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    when: always
+    paths:
+      - junit.xml
+    reports:
+      cobertura: coverage.xml
+      junit: junit.xml
+  only:
+    refs:
+      - merge_requests
+      - develop
+
+publish:
+  stage: publish
+  needs:
+    - job: build
+      artifacts: true
+  before_script:
+    - poetry config virtualenvs.create false
+    - poetry install
+  script:
+    - poetry config repositories.gitlab ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi
+    - poetry publish --repository gitlab --username gitlab-ci-token --password ${CI_JOB_TOKEN}
+  only:
+    refs:
+      - tags
