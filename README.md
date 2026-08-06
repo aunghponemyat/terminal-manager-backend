@@ -48,6 +48,10 @@ uvicorn cpe_factory.main:app --port ${port_number} --reload --host 0.0.0.0
 localhost:{$port_number}/docs
 ```
 
+## Frontend Repo and UI Sample
+- [Terminal Manager Frontend (Repo)](https://github.com/aunghponemyat/terminal-manager-frontend)
+- [UI preview](https://shorturl.at/EV6jq)
+
 ## Contributing
 
 Find out how you can contribute to the project in [CONTRIBUTING.md](CONTRIBUTING.md)
